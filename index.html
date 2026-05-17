@@ -1,109 +1,32 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Sanitizor — Trouvez le bon praticien</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#0A6E55"/>
+  <title>Sanitizor — Trouvez le bon praticien</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo">Health<span>Advisor</span></a>
+    <a href="#home" class="logo">Sanitizor</a>
     <div class="nav-links">
-      <a href="search.html">Explorer</a>
-      <a href="#">Téléconsultation</a>
-      <a href="#">Pour les praticiens</a>
+      <a href="#search" class="nav-item">Explorer</a>
+      <a href="#search?tele=true" class="nav-item">Téléconsultation</a>
+      <a href="#onboarding" class="nav-item">Espace Praticien</a>
     </div>
-    <a href="onboarding-patient.html" class="nav-cta">S'inscrire</a>
+    <a href="#onboarding" class="nav-cta">S'inscrire</a>
   </div>
 </nav>
 
-<section style="background:var(--card);border-bottom:1px solid var(--bord)">
-  <div class="hero">
-    <div class="hero-eyebrow">Disponible dans 47 pays</div>
-    <h1>Trouvez le bon praticien,<br><em>n'importe où dans le monde</em></h1>
-    <p class="hero-sub">Avis vérifiés par de vrais patients, prise de rendez-vous instantanée, praticiens certifiés.</p>
-
-    <div class="search-card">
-      <div class="search-row">
-        <div class="search-field">
-          <span class="sf-icon">🔍</span>
-          <input type="text" id="search-q" placeholder="Spécialité, médecin, clinique…" onkeydown="if(event.key==='Enter')doSearch()"/>
-        </div>
-        <div class="search-field" style="max-width:200px">
-          <span class="sf-icon">📍</span>
-          <input type="text" id="search-loc" placeholder="Ville, pays…" onkeydown="if(event.key==='Enter')doSearch()"/>
-        </div>
-        <button class="search-btn" onclick="doSearch()">Rechercher</button>
-      </div>
-      <div class="chips">
-        <span class="chip" onclick="quickSearch('Généraliste')">🩺 Généraliste</span>
-        <span class="chip" onclick="quickSearch('Cardiologue')">🫀 Cardiologue</span>
-        <span class="chip" onclick="quickSearch('Dentiste')">🦷 Dentiste</span>
-        <span class="chip" onclick="quickSearch('Pédiatre')">👶 Pédiatre</span>
-        <span class="chip" onclick="quickSearch('Dermatologue')">🧴 Dermatologue</span>
-        <span class="chip" onclick="quickSearch('Téléconsultation')">💻 Téléconsultation</span>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="stat-num">2 400+</div><div class="stat-lbl">Praticiens vérifiés</div></div>
-      <div class="stat"><div class="stat-num">18 k+</div><div class="stat-lbl">Avis authentifiés</div></div>
-      <div class="stat"><div class="stat-num">47</div><div class="stat-lbl">Pays couverts</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="sec-header">
-    <h2 class="sec-title">Praticiens les mieux notés</h2>
-    <a href="search.html" class="sec-link">Voir tous →</a>
-  </div>
-  <div class="doc-grid" id="doc-grid"></div>
-</section>
-
-<section style="background:var(--card);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)">
-  <div class="section">
-    <div class="sec-header">
-      <h2 class="sec-title">Comment ça marche</h2>
-    </div>
-    <div class="how-grid">
-      <div class="how-card">
-        <div class="how-num">01</div>
-        <div class="how-title">Cherchez par spécialité</div>
-        <div class="how-desc">Filtrez par spécialité, langue, disponibilité et assurance acceptée. Résultats en temps réel.</div>
-      </div>
-      <div class="how-card">
-        <div class="how-num">02</div>
-        <div class="how-title">Comparez les profils</div>
-        <div class="how-desc">Avis vérifiés, tarifs, langues parlées, photos du cabinet. Tout pour choisir en confiance.</div>
-      </div>
-      <div class="how-card">
-        <div class="how-num">03</div>
-        <div class="how-title">Prenez rendez-vous</div>
-        <div class="how-desc">Réservation en 2 clics, confirmation immédiate, rappel SMS/email 24h avant.</div>
-      </div>
-      <div class="how-card">
-        <div class="how-num">04</div>
-        <div class="how-title">Donnez votre avis</div>
-        <div class="how-desc">Après consultation, partagez votre expérience pour aider les prochains patients.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="cta-band">
-  <h2>Vous êtes praticien ?</h2>
-  <p>Rejoignez 2 400 praticiens vérifiés et développez votre patientèle à l'international</p>
-  <div class="cta-btns">
-    <button class="btn-white" onclick="location.href='onboarding-praticien.html'">Créer mon profil praticien</button>
-    <button class="btn-outline-white">En savoir plus</button>
-  </div>
-</div>
+<main id="app">
+  <!-- Content injected by app.js -->
+</main>
 
 <footer>
   <div class="footer-inner">
@@ -113,22 +36,19 @@
     </div>
     <div class="footer-col">
       <h4>Patients</h4>
-      <a href="search.html">Chercher un praticien</a>
+      <a href="#search">Chercher un praticien</a>
       <a href="#">Mes rendez-vous</a>
-      <a href="#">Mon dossier</a>
-      <a href="#">Comment ça marche</a>
+      <a href="#onboarding">S'inscrire</a>
     </div>
     <div class="footer-col">
       <h4>Praticiens</h4>
-      <a href="onboarding-praticien.html">Créer un profil</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="#">Tarifs</a>
+      <a href="#">Créer un profil</a>
+      <a href="#">Dashboard</a>
     </div>
     <div class="footer-col">
       <h4>Légal</h4>
       <a href="#">Confidentialité</a>
-      <a href="#">Conditions d'utilisation</a>
-      <a href="#">Cookies</a>
+      <a href="#">Conditions</a>
       <a href="#">Contact</a>
     </div>
   </div>
@@ -137,56 +57,19 @@
     <div class="footer-langs">
       <button>🇫🇷 Français</button>
       <button>🇬🇧 English</button>
-      <button>🇸🇦 العربية</button>
     </div>
   </div>
 </footer>
 
-<script>
-
-
-
-
-
-function renderDocs(list,target){
-  const el=document.getElementById(target);
-  if(!el)return;
-  el.innerHTML=list.map(d=>`
-    <a class="doc-card" href="profile.html?id=${d.id}">
-      <div class="dc-top">
-        <div class="dc-avatar ${d.av}">${d.init}</div>
-        <div>
-          <div class="dc-name">${d.name}</div>
-          <div class="dc-spec">${d.spec}</div>
-          <div class="dc-loc">📍 ${d.loc}</div>
-        </div>
-      </div>
-      <div class="dc-meta">
-        <span class="stars">${renderStars(d.rating)}</span>
-        <span class="dc-rating">${d.rating}</span>
-        <span class="dc-reviews">${d.reviews} avis</span>
-        ${d.badges.map(b=>`<span class="badge ${getBadgeClass(b)}">${b}</span>`).join('')}
-      </div>
-      <div class="dc-footer">
-        <span class="dc-price">${d.price}</span>
-        <span class="dc-avail">✓ ${d.avail}</span>
-      </div>
-    </a>`).join('');
-}
-
-renderDocs(doctorsData,'doc-grid');
-
-function doSearch(){
-  const q=document.getElementById('search-q').value;
-  const loc=document.getElementById('search-loc').value;
-  location.href=`search.html?q=${encodeURIComponent(q)}&loc=${encodeURIComponent(loc)}`;
-}
-
-function quickSearch(cat){
-  location.href=`search.html?cat=${encodeURIComponent(cat)}`;
-}
-</script>
 <script src="data.js"></script>
+<script src="views.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.error('SW Error:', err));
+    });
+  }
+</script>
 </body>
 </html>
-
