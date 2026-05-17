@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inscription patient — Sanitizor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo-wrap">
+    <a href="index.html" class="logo">Health<span>Advisor</span></a>
+  </div>
+
+  <div class="card">
+    <div class="progress"><div class="progress-fill" id="prog" style="width:20%"></div></div>
+
+    <!-- PANEL 1: WELCOME -->
+    <div class="welcome-hero" id="p0-welcome">
+      <div class="wh-icon">⚕</div>
+      <div class="ptitle" style="letter-spacing:-.3px">Bienvenue sur<br>Sanitizor</div>
+      <div class="psub" style="margin-bottom:0">Trouvez le bon praticien, n'importe où dans le monde.</div>
+      <div class="features">
+        <div class="feat"><span class="feat-icon">🔍</span><div><div class="feat-title">Recherche intelligente</div><div class="feat-sub">Filtrez par spécialité, langue, tarif et disponibilité</div></div></div>
+        <div class="feat"><span class="feat-icon">✅</span><div><div class="feat-title">Praticiens certifiés</div><div class="feat-sub">Chaque praticien est vérifié par diplôme et numéro d'ordre</div></div></div>
+        <div class="feat"><span class="feat-icon">📅</span><div><div class="feat-title">RDV en 2 clics</div><div class="feat-sub">Confirmation immédiate, rappel automatique 24h avant</div></div></div>
+      </div>
+    </div>
+    <div class="panel-footer">
+      <button class="btn-p" onclick="next()">Créer mon compte →</button>
+    </div>
+
+    <!-- PANEL 2: SIGNUP -->
+    <div class="panel" id="p1">
+      <div class="step-num">Étape 1 / 4</div>
+      <div class="ptitle">Créer un compte</div>
+      <div class="psub">Rejoignez 180 000 patients qui utilisent Sanitizor</div>
+      <div class="soc-btns">
+        <button class="soc-btn"><span class="soc-icon" style="background:#4285F4;color:#fff">G</span>Continuer avec Google</button>
+        <button class="soc-btn"><span class="soc-icon" style="background:#1877F2;color:#fff">f</span>Continuer avec Facebook</button>
+        <button class="soc-btn"><span class="soc-icon" style="background:#000;color:#fff">🍎</span>Continuer avec Apple</button>
+      </div>
+      <div class="divider">ou par e-mail</div>
+      <div class="field-row">
+        <div class="field"><label>Prénom</label><input type="text" placeholder="Sami" id="fname"/></div>
+        <div class="field"><label>Nom</label><input type="text" placeholder="Cherif" id="lname"/></div>
+      </div>
+      <div class="field"><label>E-mail</label><input type="email" placeholder="sami@example.com" id="email"/></div>
+      <div class="field"><label>Mot de passe</label><input type="password" placeholder="8 caractères minimum" id="pwd"/></div>
+    </div>
+    <div class="panel-footer" id="f1" style="display:none">
+      <button class="btn-s" onclick="prev()">←</button>
+      <button class="btn-p" onclick="next()">Continuer →</button>
+    </div>
+
+    <!-- PANEL 3: PROFILE -->
+    <div class="panel" id="p2">
+      <div class="step-num">Étape 2 / 4</div>
+      <div class="ptitle">Votre profil</div>
+      <div class="psub">Ces informations aident les praticiens à mieux vous accueillir</div>
+      <div class="field-row">
+        <div class="field"><label>Date de naissance</label><input type="date" id="dob" value="1990-05-15"/></div>
+        <div class="field"><label>Genre</label><select id="gender"><option>Homme</option><option>Femme</option><option>Non précisé</option></select></div>
+      </div>
+      <div class="field"><label>Téléphone (pour les rappels)</label><input type="tel" placeholder="+213 6xx xxx xxx" id="tel"/></div>
+      <div class="field"><label>Pays de résidence</label>
+        <select id="country"><option>Algérie</option><option>France</option><option>Maroc</option><option>Tunisie</option><option>Canada</option><option>Autre</option></select>
+      </div>
+      <div class="field"><label>Ville</label><input type="text" placeholder="Alger" id="city"/></div>
+    </div>
+    <div class="panel-footer" id="f2" style="display:none">
+      <button class="btn-s" onclick="prev()">←</button>
+      <button class="btn-p" onclick="next()">Continuer →</button>
+    </div>
+
+    <!-- PANEL 4: PREFERENCES -->
+    <div class="panel" id="p3">
+      <div class="step-num">Étape 3 / 4</div>
+      <div class="ptitle">Vos préférences</div>
+      <div class="psub">Pour des recommandations personnalisées</div>
+      <div class="field"><label>Spécialités qui vous intéressent</label></div>
+      <div class="spec-grid">
+        <div class="spec-card sel" onclick="this.classList.toggle('sel')"><span class="sc-icon">🫀</span><div class="sc-name">Cardiologie</div></div>
+        <div class="spec-card" onclick="this.classList.toggle('sel')"><span class="sc-icon">🦷</span><div class="sc-name">Dentiste</div></div>
+        <div class="spec-card" onclick="this.classList.toggle('sel')"><span class="sc-icon">👶</span><div class="sc-name">Pédiatre</div></div>
+        <div class="spec-card" onclick="this.classList.toggle('sel')"><span class="sc-icon">🧠</span><div class="sc-name">Neurologie</div></div>
+        <div class="spec-card sel" onclick="this.classList.toggle('sel')"><span class="sc-icon">🩺</span><div class="sc-name">Généraliste</div></div>
+        <div class="spec-card" onclick="this.classList.toggle('sel')"><span class="sc-icon">👁</span><div class="sc-name">Ophtalmo</div></div>
+      </div>
+      <div class="field"><label>Langues préférées</label></div>
+      <div class="lang-grid">
+        <div class="lang-btn sel" onclick="this.classList.toggle('sel')">Arabe</div>
+        <div class="lang-btn sel" onclick="this.classList.toggle('sel')">Français</div>
+        <div class="lang-btn" onclick="this.classList.toggle('sel')">English</div>
+        <div class="lang-btn" onclick="this.classList.toggle('sel')">Español</div>
+        <div class="lang-btn" onclick="this.classList.toggle('sel')">Deutsch</div>
+        <div class="lang-btn" onclick="this.classList.toggle('sel')">中文</div>
+        <div class="lang-btn" onclick="this.classList.toggle('sel')">Türkçe</div>
+        <div class="lang-btn" onclick="this.classList.toggle('sel')">Русский</div>
+      </div>
+      <div class="field"><label>Couverture maladie</label></div>
+      <div class="ins-grid">
+        <div class="ins-btn sel" onclick="selIns(this)">CNAS / CASNOS</div>
+        <div class="ins-btn" onclick="selIns(this)">Sécurité sociale FR</div>
+        <div class="ins-btn" onclick="selIns(this)">Assurance privée</div>
+        <div class="ins-btn" onclick="selIns(this)">Aucune</div>
+      </div>
+    </div>
+    <div class="panel-footer" id="f3" style="display:none">
+      <button class="btn-s" onclick="prev()">←</button>
+      <button class="btn-p" onclick="next()">Terminer →</button>
+    </div>
+
+    <!-- PANEL 5: SUCCESS -->
+    <div class="panel" id="p4">
+      <div class="success">
+        <div class="success-icon">🎉</div>
+        <div class="ptitle" style="margin-bottom:8px">Compte créé !</div>
+        <div class="psub" style="margin-bottom:0">Bienvenue sur Sanitizor. Votre profil est prêt.</div>
+        <div class="summary">
+          <div class="s-row"><span class="s-lbl">Nom</span><span class="s-val" id="sum-name">Sami Cherif</span></div>
+          <div class="s-row"><span class="s-lbl">Pays</span><span class="s-val" id="sum-loc">Algérie · Alger</span></div>
+          <div class="s-row"><span class="s-lbl">Langues</span><span class="s-val">Arabe, Français</span></div>
+          <div class="s-row"><span class="s-lbl">Assurance</span><span class="s-val">CNAS / CASNOS</span></div>
+        </div>
+        <button class="btn-p" style="width:100%" onclick="location.href='index.html'">Explorer les praticiens →</button>
+        <div class="also-link">Vous êtes praticien ? <a href="onboarding-praticien.html">Créer un profil praticien</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let step=0;
+const totalSteps=5;
+const progress=[20,40,60,80,100];
+const panels=['p0-welcome','p1','p2','p3','p4'];
+const footers=[null,'f1','f2','f3',null];
+
+function show(s){
+  panels.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el){el.style.display=i===s?'block':'none';if(i===s)el.classList.add('active');}
+  });
+  footers.forEach((id,i)=>{
+    if(id) document.getElementById(id).style.display=i===s?'flex':'none';
+  });
+  document.getElementById('prog').style.width=progress[s]+'%';
+  window.scrollTo(0,0);
+}
+
+function next(){
+  if(step===1){
+    const fn=document.getElementById('fname').value.trim();
+    const ln=document.getElementById('lname').value.trim();
+    if(fn||ln) document.getElementById('sum-name').textContent=(fn+' '+ln).trim();
+  }
+  if(step===2){
+    const city=document.getElementById('city').value.trim();
+    const country=document.getElementById('country').value;
+    if(city||country) document.getElementById('sum-loc').textContent=country+(city?' · '+city:'');
+  }
+  if(step<totalSteps-1){step++;show(step);}
+}
+function prev(){if(step>0){step--;show(step);}}
+function selIns(el){document.querySelectorAll('.ins-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
+
+show(0);
+</script>
+</body>
+</html>
+
